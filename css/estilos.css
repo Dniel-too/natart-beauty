@@ -1,0 +1,306 @@
+/* ===== FUENTES (las mismas de la tarjeta de fidelidad) ===== */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fuentes/playfair-display.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fuentes/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ===== MARCA: cambia un color aquí y cambia en toda la página ===== */
+:root {
+  --vino: #5e1535;
+  --vino-oscuro: #2b0a19;
+  --rosa: #f9e4e9;
+  --rosa-claro: #fdf5f7;
+  --dorado: #8a6420;        /* para texto sobre fondo claro */
+  --dorado-claro: #e3c27a;  /* para texto sobre fondo vino */
+  --tinta: #2a1a20;
+  --blanco: #ffffff;
+
+  --titulos: "Playfair Display", Georgia, serif;
+  --textos: "Montserrat", Arial, sans-serif;
+
+  --margen: max(20px, 5vw);
+  --espacio: clamp(64px, 9vw, 120px);
+  --alto-menu: 72px;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--alto-menu); /* el menú fijo no tapa los títulos */
+}
+
+body {
+  color-scheme: light;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 400 1rem/1.6 var(--textos);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+
+h1, h2, .servicio__nombre {
+  font-family: var(--titulos);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--vino); }
+
+.contenedor {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.icono { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 26px;
+  border-radius: 4px;
+  background: var(--vino);
+  color: var(--blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:hover { background: var(--vino-oscuro); }
+.boton--claro { background: var(--blanco); color: var(--vino); }
+.boton--claro:hover { background: var(--rosa); }
+
+/* ===== 1. MENÚ ===== */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--rosa);
+}
+.encabezado__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-menu);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dorado);
+  font: 500 1.2rem var(--titulos);
+  text-decoration: none;
+}
+.marca img { width: 82px; }
+
+.boton-menu {
+  display: grid;
+  gap: 6px;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.boton-menu span { width: 26px; height: 2px; background: var(--vino); }
+
+.menu {
+  display: none;
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: 8px var(--margen) 20px;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--rosa);
+}
+.menu--abierto { display: grid; }
+.menu a { padding: 13px 0; font-weight: 500; text-decoration: none; }
+.menu a:hover { color: var(--dorado); }
+
+/* ===== 2. PORTADA: en celular, la foto arriba se funde con el vino ===== */
+.portada {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(calc(100svh - var(--alto-menu)), 760px);
+  background: var(--vino-oscuro);
+  color: var(--blanco);
+}
+.portada__foto {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 72%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.portada__texto {
+  position: relative;
+  padding: 0 var(--margen) 36px;
+}
+.portada h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.portada p { max-width: 34ch; margin: 14px 0 24px; }
+
+/* ===== 3. SERVICIOS ===== */
+.servicios { background: var(--rosa-claro); }
+.servicios__intro { padding-block: 32px 28px; }
+.servicios__adorno {
+  width: 300px;
+  margin-left: -34px;
+  mix-blend-mode: multiply;
+  /* los bordes se desvanecen para que no se note el recorte */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+.servicios__intro p { margin-top: 12px; max-width: 36ch; }
+.servicios__lista { padding-bottom: var(--espacio); }
+.servicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 22px;
+  border-top: 1px solid #dcc08a;
+}
+.servicio:last-child { border-bottom: 1px solid #dcc08a; }
+.servicio__nombre { font-size: 1.4rem; color: var(--vino); }
+.servicio__detalle { margin-top: 6px; font-size: .95rem; }
+.servicio__precio { margin-top: 6px; color: var(--dorado); font-weight: 600; }
+.servicio__enlace {
+  flex: none;
+  padding: 11px 18px;
+  border: 1px solid var(--vino);
+  border-radius: 4px;
+  color: var(--vino);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.servicio__enlace:hover { background: var(--vino); color: var(--blanco); }
+
+/* ===== 4. GALERÍA ===== */
+.galeria { padding-block: var(--espacio); }
+.galeria__carril {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  padding-inline: var(--margen);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;           /* cada foto se acomoda sola */
+  scroll-padding-inline: var(--margen);
+  scrollbar-width: none;
+}
+.galeria__foto { flex: 0 0 74%; scroll-snap-align: start; }
+.galeria__foto img { width: 100%; border-radius: 4px; }
+.galeria__foto p { margin-top: 10px; font-size: .95rem; }
+
+/* ===== 5. TARJETA DE FIDELIDAD ===== */
+.fidelidad { padding-block: var(--espacio); background: var(--vino); color: var(--blanco); }
+.fidelidad h2 { color: var(--blanco); }
+.fidelidad p { margin-top: 14px; max-width: 44ch; }
+.fidelidad__columnas { display: grid; gap: 36px; }
+.fidelidad__tarjeta { width: 100%; border-radius: 6px; }
+.premios { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.premios div { padding-top: 14px; border-top: 1px solid var(--dorado-claro); }
+.premios dd { margin: 0; font: 500 2.6rem/1.1 var(--titulos); color: var(--dorado-claro); }
+.premios small { display: block; margin-top: 4px; font: 400 .95rem var(--textos); color: var(--blanco); }
+
+/* ===== 6. CONTACTO ===== */
+.contacto { padding-block: var(--espacio); background: var(--rosa); }
+.contacto__datos { display: grid; gap: 32px; margin-top: 32px; }
+.contacto h3 { margin-bottom: 6px; color: var(--dorado); font-size: 1rem; font-weight: 600; }
+.contacto .boton { margin-top: 14px; }
+
+/* ===== 7. PIE ===== */
+.pie { padding-block: 36px 100px; background: var(--vino-oscuro); color: var(--blanco); }
+.pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.pie__marca { color: var(--dorado-claro); font: 500 1.4rem var(--titulos); }
+.pie__redes { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.pie__redes a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.pie__redes a:hover { text-decoration: underline; }
+
+/* ===== BOTÓN FLOTANTE ===== */
+.flotante {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--vino);
+  color: var(--blanco);
+  box-shadow: 0 4px 14px rgb(43 10 25 / .35);
+}
+.flotante .icono { width: 30px; height: 30px; }
+
+/* ===== TABLET Y COMPUTADORA ===== */
+@media (min-width: 800px) {
+  .boton-menu { display: none; }
+  .menu {
+    display: flex;
+    position: static;
+    gap: 32px;
+    padding: 0;
+    border: 0;
+  }
+
+  .portada {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: min(calc(100svh - var(--alto-menu)), 800px);
+  }
+  .portada__foto {
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .portada__texto { padding: 48px var(--margen); padding-left: max(var(--margen), calc((100vw - 1200px) / 2 + var(--margen))); }
+
+  .servicios__columnas { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; }
+  .servicios__intro { padding-top: calc(var(--espacio) - 40px); }
+  .servicios__adorno { width: 420px; margin-left: -48px; }
+  .servicios__lista { padding-top: var(--espacio); }
+
+  .galeria__carril {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 20px;
+    max-width: 1200px;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .fidelidad__columnas { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+  .contacto__datos { grid-template-columns: repeat(3, 1fr); }
+  .pie { padding-bottom: 36px; }
+  .pie__fila { padding-right: max(var(--margen), 100px); }
+}
+
+/* Respeta a quien pidió menos movimiento en su teléfono */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
